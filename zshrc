@@ -1,5 +1,5 @@
 # 給人看：Mac zsh 的個人設定。install.sh 會在 ~/.zshrc 最後加一行 source 這個檔
-# ~/.zshrc 本身不進 git（裡面有 practice function 這類只屬於這台 Mac 的設定）
+# ~/.zshrc 本身不進 git（放每台機器自己的東西，例如 VS Code 的登入轉送）
 # 這個檔會進 git，不放任何帳密、token
 
 # 這個檔所在的 dotfiles 目錄（:A 解開 symlink、:h 取資料夾）
@@ -28,6 +28,41 @@ tma() {
     else
         tmux attach -t "$s"
     fi
+}
+
+# practice：一鍵進入 embedded-practice 開發環境
+# 開 OrbStack → 啟動容器 → 建 / 接回 tmux 的 practice session，新 window / pane 自動 docker exec 進容器
+# 每一步都先檢查狀態，什麼時候跑都安全
+practice() {
+  local name=embedded-practice
+  local cmd="docker exec -it -u vscode -w /workspaces/$name $name bash"
+
+  # 1. OrbStack 沒在跑就打開，最多等 30 秒讓 docker 能回應
+  if ! docker info >/dev/null 2>&1; then
+    open -a OrbStack
+    for i in {1..30}; do
+      docker info >/dev/null 2>&1 && break
+      sleep 1
+    done
+  fi
+
+  # 2. 容器沒在跑就啟動；容器不存在就提醒用 VS Code 重建
+  if [ "$(docker inspect -f '{{.State.Running}}' $name 2>/dev/null)" != "true" ]; then
+    docker start $name >/dev/null || { echo "找不到容器 $name，請用 VS Code 開 ~/$name 再 Reopen in Container"; return 1; }
+  fi
+
+  # 3. 沒有 practice 這個 tmux session 就建一個，第一個 window 直接進容器
+  if ! tmux has-session -t practice 2>/dev/null; then
+    tmux new-session -d -s practice "$cmd"
+  fi
+  tmux set-option -t practice default-command "$cmd" >/dev/null
+
+  # 4. 接進 session；已經在 tmux 裡就用切換的
+  if [ -n "$TMUX" ]; then
+    tmux switch-client -t practice
+  else
+    tmux attach -t practice
+  fi
 }
 
 # ========== 4. fzf ==========

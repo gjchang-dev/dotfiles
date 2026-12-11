@@ -6,6 +6,8 @@ brew "vim"
 brew "fzf"
 brew "gh"
 brew "ripgrep"
+brew "glow"      # 終端機裡看排版後的 Markdown
+brew "shellcheck" # 檢查 shell script 的常見錯誤
 
 # GUI 應用程式（cask）
 cask "ghostty"

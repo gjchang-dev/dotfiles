@@ -118,6 +118,7 @@
 | `gt 字串` / `gtw 單字` | 用 ripgrep 搜尋，輸出 `檔案:行號:內容` |
 | `vil 檔案:行號` | vim 直接開到那一行（gt、gcc 的輸出可以直接貼） |
 | `ft 檔名` / `cdf 檔名` / `vif 檔名` | 找檔案 / cd 到它的資料夾 / 用 vim 開 |
+| `fcd` | 用 fzf 一層一層逛資料夾：→/Enter 進去、← 回上層、Esc 停下；`cd -` 回起點 |
 | `rcd` → `cdr` | 記住目前路徑 → 在別的 pane 跳回來 |
 | `gs` `gd` `gdc` `gl` `ga` `gc` `gcl` | git status / diff / diff --cached / log / add / checkout / clone |
 | `gco` | fzf 挑分支切過去 |

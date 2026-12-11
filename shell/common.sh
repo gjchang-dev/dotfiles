@@ -146,3 +146,17 @@ gco() {
         git checkout "$branch"
     fi
 }
+
+# fcd：在目前的 shell 裡用 fzf 一層一層逛資料夾（不同於上面的 cdf：cdf 是用檔名找到檔案再 cd 過去）
+# → 或 Enter：進去　← ：回上一層　Esc：停在這裡；結束後 cd - 回到起點
+fcd() {
+  local dir start=$PWD
+  while true; do
+    dir=$( { echo ..; find . -mindepth 1 -maxdepth 1 -type d ! -name '.*' | sed 's|^\./||' | sort; } |
+      fzf --height 40% --reverse --prompt "$(pwd)/ " \
+          --preview 'ls -p {}' \
+          --bind 'right:accept,left:become(echo ..)' ) || break
+    cd -- "./$dir" || break
+  done
+  OLDPWD=$start
+}
