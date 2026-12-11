@@ -65,5 +65,21 @@ practice() {
   fi
 }
 
+# practice-rebuild：刪掉 embedded-practice 容器、照 devcontainer.json 重建，再接回 practice
+# 會砍掉容器裡手動裝的東西，所以要打完整容器名稱確認，防止誤按
+# 需要 devcontainer CLI（VS Code：Dev Containers: Install devcontainer CLI）
+practice-rebuild() {
+  local name=embedded-practice ans
+  command -v devcontainer >/dev/null || { echo "找不到 devcontainer CLI，先在 VS Code 跑 Dev Containers: Install devcontainer CLI"; return 1; }
+
+  echo "⚠️  要重建容器 $name：容器裡手動裝的東西會消失，practice 的 pane 會全部斷線"
+  echo "    （程式碼、dotfiles、bash 歷史、gh 登入會保留）"
+  read "ans?確定的話請輸入容器名稱 $name： "
+  [ "$ans" = "$name" ] || { echo "輸入不符，取消"; return 1; }
+
+  devcontainer up --workspace-folder ~/$name --remove-existing-container || { echo "重建失敗，看上面的錯誤訊息"; return 1; }
+  practice
+}
+
 # ========== 4. fzf ==========
 source "$DOTFILES/fzf/fzf.zsh"

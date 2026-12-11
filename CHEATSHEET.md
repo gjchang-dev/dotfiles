@@ -8,6 +8,7 @@
 | 按鍵 / 指令 | 在哪裡 | 做什麼 |
 |---|---|---|
 | `practice` | Mac zsh | 開容器、接回 tmux 的 practice session |
+| `practice-rebuild` | Mac zsh | 照 devcontainer.json 重建容器再接回 practice（要打容器名稱確認） |
 | `Ctrl+a` | tmux | Prefix（下面寫 `Prefix X` 就是先按 `Ctrl+a`、放開、再按 `X`） |
 | `Prefix \` / `Prefix -` | tmux | 左右 / 上下分割 |
 | `Option+←/→` | tmux | 切換 window |
@@ -170,4 +171,4 @@
 | 容器要裝新工具 | 加進 `embedded-practice/.devcontainer/devcontainer.json` 的 apt 清單 → Rebuild（不要手動 apt install） |
 | Rebuild 之後 | practice 的 pane 會全部消失，重跑 `practice`；Reopen / 關掉 VS Code 不影響 practice |
 | commit / push dotfiles | 在 Mac 上做（GitHub 登入在 Mac），tmux 裡用 `Prefix M` 開浮動視窗最快 |
-| 換新電腦 | clone dotfiles 到 `~/git/dotfiles` → `brew bundle` → `bash install.sh` → clone embedded-practice → Reopen in Container |
+| 換新電腦 | clone dotfiles 到 `~/git/dotfiles` → `brew bundle` → `bash install.sh` → VS Code 跑 `Dev Containers: Install devcontainer CLI` → clone embedded-practice → Reopen in Container |

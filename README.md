@@ -29,6 +29,8 @@ brew bundle --file=~/git/dotfiles/Brewfile
 bash ~/git/dotfiles/install.sh
 ```
 
+再到 VS Code：`Cmd + Shift + P` → `Dev Containers: Install devcontainer CLI`（在 `/usr/local/bin` 建 symlink，`practice-rebuild` 要用；開新 shell 或 `rehash` 後 `devcontainer --version` 確認）。
+
 容器不用手動做：`~/git/dotfiles` 會掛進容器的 `/home/vscode/dotfiles`，Rebuild 時自動跑 `install.sh`。
 
 ## 改設定之後
