@@ -124,6 +124,7 @@
 | `rcd` → `cdr` | 記住目前路徑 → 在別的 pane 跳回來 |
 | `gs` `gd` `gdc` `gl` `ga` `gc` `gcl` | git status / diff / diff --cached / log / add / checkout / clone |
 | `gco` | fzf 挑分支切過去 |
+| `gaf` | fzf 挑「有改動的 tracked 檔」`git add`（Tab 多選，右邊預覽 diff） |
 | `gup [remote] [主分支]` | 看落後主分支幾個 commit，問要不要 rebase（主分支會自動判斷） |
 | `gdu` `grc` `gss` `gssy` `gsu` | 衝突檔案 / rebase --continue / submodule status、sync、update |
 | `ll` `la` `l` | ls 系列 |

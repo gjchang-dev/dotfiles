@@ -160,3 +160,14 @@ fcd() {
   done
   OLDPWD=$start
 }
+
+# gaf：用 fzf 挑「已追蹤、而且有改動」的檔案 git add（Tab 多選，右邊預覽 diff）
+# 只列 tracked 的檔（git ls-files -m）；新檔案（untracked）不會出現，要加新檔用 git add 加 Ctrl+t
+gaf() {
+  local files f
+  files=$(git ls-files -m --exclude-standard | fzf -m --preview 'git diff --color=always -- {}') || return
+  while IFS= read -r f; do
+    git add -- "$f"
+  done <<< "$files"
+  git status -s
+}
