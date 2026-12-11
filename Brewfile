@@ -11,3 +11,5 @@ brew "shellcheck" # 檢查 shell script 的常見錯誤
 
 # GUI 應用程式（cask）
 cask "ghostty"
+cask "orbstack"            # 容器引擎（docker 指令也是它提供的），第一次打開選 Docker
+cask "visual-studio-code"  # 裝好後要再裝 Dev Containers 擴充套件
