@@ -24,6 +24,8 @@ tma() {
         s=$(tmux ls -F '#S' 2>/dev/null | fzf --prompt='tmux session > ') || return
     fi
     if [ -n "$TMUX" ]; then
+        # 已經在這個 session 裡，switch-client 不會有任何反應，明講出來
+        [ "$(tmux display -p '#S')" = "$s" ] && { echo "已經在 $s 裡了"; return; }
         tmux switch-client -t "$s"
     else
         tmux attach -t "$s"
@@ -59,6 +61,8 @@ practice() {
 
   # 4. 接進 session；已經在 tmux 裡就用切換的
   if [ -n "$TMUX" ]; then
+    # 已經在 practice 裡（例如從 Prefix M / Prefix C 開的 Mac shell），切換不會有反應，明講出來
+    [ "$(tmux display -p '#S')" = "practice" ] && { echo "已經在 practice 裡了：Prefix c 開新 window 進容器"; return; }
     tmux switch-client -t practice
   else
     tmux attach -t practice
