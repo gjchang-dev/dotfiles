@@ -27,7 +27,7 @@ vim、tmux、Ghostty、zsh / bash、git 的設定，加上 Mac 要裝的工具�
 連同練習環境一起還原，照順序做：
 
 1. `xcode-select --install`（git、編譯工具）
-2. 裝 Homebrew（<https://brew.sh> 那行指令）
+2. 裝 Homebrew（<https://brew.sh> 那行指令）。⚠️ 裝完照它最後印的 **Next steps** 把 `eval "$(/opt/homebrew/bin/brew shellenv)"` 加進 `~/.zprofile`，不然 Apple Silicon 的 Mac 找不到 `brew`；開新分頁 `which brew` 確認
 3. clone 這個 repo，裝工具、接設定：
 
 ```sh
