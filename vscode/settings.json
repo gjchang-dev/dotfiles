@@ -1,0 +1,12 @@
+// 給人看：VS Code 使用者設定（Mac）。install.sh 會把這個檔 symlink 到
+// ~/Library/Application Support/Code/User/settings.json，在 VS Code 裡改設定會直接寫回這裡
+// 這個 repo 是公開的：不放 token、帳號
+{
+    "workbench.colorTheme": "Monokai",
+    // VS Code 終端機裡的 vim 按 F5 是編譯，不要被 VS Code 拿去開始除錯
+    "terminal.integrated.commandsToSkipShell": [
+        "-workbench.action.debug.start"
+    ],
+    "claudeCode.preferredLocation": "panel",
+    "claudeCode.hideOnboarding": true
+}

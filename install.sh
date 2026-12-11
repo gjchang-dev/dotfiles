@@ -54,6 +54,11 @@ if [ "$OS" = "Darwin" ]; then
     link "$DOTFILES/tmux.conf"      "$HOME/.tmux.conf"
     link "$DOTFILES/ghostty/config" "$HOME/.config/ghostty/config"
     append_once "$HOME/.zshrc" "source \"$DOTFILES/zshrc\""
+    # VS Code 使用者設定：在 VS Code 裡改設定會直接寫回 dotfiles
+    link "$DOTFILES/vscode/settings.json" "$HOME/Library/Application Support/Code/User/settings.json"
+    # Claude Code 在容器裡的資料存在這裡（devcontainer.json 會掛進去，資料夾不存在容器起不來）
+    mkdir -p "$HOME/.claude-devcontainer/embedded-practice"
+    echo "  已確認  ~/.claude-devcontainer/embedded-practice"
     # VS Code 的 Dev Containers 擴充套件（code 指令由 Brewfile 的 visual-studio-code cask 提供）
     if command -v code >/dev/null 2>&1; then
         code --install-extension ms-vscode-remote.remote-containers >/dev/null && echo "  VS Code 擴充套件：Dev Containers"

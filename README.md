@@ -16,6 +16,7 @@ vim、tmux、Ghostty、zsh / bash、git 的設定，加上 Mac 要裝的工具�
 | `shell/common.sh` | 兩邊共用的 alias 和函式（`gs`、`fcd`、`gco`…） | Mac、容器 |
 | `vimrc`、`tmux.conf`、`inputrc`、`gitconfig` | vim、tmux、bash 行編輯、git | Mac、容器 |
 | `ghostty/config` | 終端機 Ghostty | Mac |
+| `vscode/settings.json` | VS Code 使用者設定（symlink） | Mac |
 | `fzf/` | fzf 的按鍵綁定（`Ctrl+t`、`Ctrl+r`、`Option+c`） | Mac、容器 |
 | `CHEATSHEET.md` | **快捷鍵速查，忘了先看這個** | 人 |
 
@@ -37,9 +38,8 @@ bash ~/git/dotfiles/install.sh
 
 4. `open -a OrbStack`，用途選 **Docker**；`docker run --rm hello-world` 確認
 5. `gh auth login`；push 前確認 `git config user.email` 是 noreply 地址（公開 repo）
-6. 確認：`which code devcontainer` 都有路徑（Brewfile 的 VS Code cask 會順便裝 `code`、`devcontainer` 是 brew formula；Dev Containers 擴充套件由 `install.sh` 裝，不用進 VS Code 點選單）
-7. ⚠️ `mkdir -p ~/.claude-devcontainer/embedded-practice`（devcontainer.json 會掛這個資料夾，沒有的話容器起不來）
-8. clone 練習環境和作品：
+6. 確認：`which code devcontainer` 都有路徑（Brewfile 的 VS Code cask 會順便裝 `code`、`devcontainer` 是 brew formula）。`install.sh` 已經順便做好：Dev Containers 擴充套件、VS Code 使用者設定（`vscode/settings.json`）、容器要掛的 `~/.claude-devcontainer/embedded-practice` 資料夾
+7. clone 練習環境和作品：
 
 ```sh
 git clone https://github.com/gjchang-dev/embedded-practice ~/git/embedded-practice
@@ -47,8 +47,8 @@ git clone https://github.com/gjchang-dev/embedded-c-practice ~/git/embedded-prac
 git clone https://github.com/gjchang-dev/embedded-cpp-practice ~/git/embedded-practice/projects/cpp
 ```
 
-9. `devcontainer up --workspace-folder ~/git/embedded-practice`（或 VS Code 打開資料夾 → Reopen in Container），再打 `practice`
-10. 容器裡 `gh auth login` 一次，再 `gh auth setup-git`（gh 登入存在 Docker volume，新電腦是空的）
+8. `devcontainer up --workspace-folder ~/git/embedded-practice`（或 VS Code 打開資料夾 → Reopen in Container），再打 `practice`
+9. 容器裡 `gh auth login` 一次，再 `gh auth setup-git`（gh 登入存在 Docker volume，新電腦是空的）
 
 容器的設定不用手動做：`~/git/dotfiles` 會掛進容器的 `~/git/dotfiles`（`/home/vscode/git/dotfiles`，兩邊路徑一樣），建容器時自動跑 `install.sh`；容器的工具寫在 `embedded-practice/.devcontainer/Dockerfile`。
 

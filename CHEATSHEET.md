@@ -172,4 +172,4 @@
 | 容器要裝新工具 | 加進 `~/git/embedded-practice/.devcontainer/Dockerfile` 的 apt 清單 → `practice-rebuild`（不要手動 apt install） |
 | Rebuild 之後 | practice 的 pane 會全部消失，重跑 `practice`；Reopen / 關掉 VS Code 不影響 practice |
 | commit / push dotfiles | 在 Mac 上做（GitHub 登入在 Mac），tmux 裡用 `Prefix M` 開浮動視窗最快 |
-| 換新電腦 | 照 `README.md` 的「換新 Mac 時」10 步（別忘了 `mkdir -p ~/.claude-devcontainer/embedded-practice`） |
+| 換新電腦 | 照 `README.md` 的「換新 Mac 時」9 步 |
