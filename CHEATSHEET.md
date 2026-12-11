@@ -8,6 +8,7 @@
 | 按鍵 / 指令 | 在哪裡 | 做什麼 |
 |---|---|---|
 | `practice` | Mac zsh | 開容器、接回 tmux 的 practice session |
+| `pcode` | Mac zsh | 打開一個連著容器的 VS Code 視窗；之後容器 pane 裡的 `code 檔名` 會開在這個視窗 |
 | `practice-rebuild` | Mac zsh | 照 devcontainer.json 重建容器再接回 practice（要打容器名稱確認） |
 | `Ctrl+a` | tmux | Prefix（下面寫 `Prefix X` 就是先按 `Ctrl+a`、放開、再按 `X`） |
 | `Prefix \` / `Prefix -` | tmux | 左右 / 上下分割 |
@@ -168,7 +169,7 @@
 |---|---|
 | 改了 dotfiles 讓它生效 | bashrc / zshrc / shell/common.sh：`sb`；gitconfig：馬上生效；inputrc：`Ctrl+x Ctrl+r`；tmux：`Prefix r`；Ghostty：`Cmd+Shift+,`；vim：重開 |
 | Mac 要裝新工具 | 加進 `Brewfile` → `brew bundle --file=~/git/dotfiles/Brewfile` |
-| 容器要裝新工具 | 加進 `embedded-practice/.devcontainer/devcontainer.json` 的 apt 清單 → Rebuild（不要手動 apt install） |
+| 容器要裝新工具 | 加進 `~/git/embedded-practice/.devcontainer/Dockerfile` 的 apt 清單 → `practice-rebuild`（不要手動 apt install） |
 | Rebuild 之後 | practice 的 pane 會全部消失，重跑 `practice`；Reopen / 關掉 VS Code 不影響 practice |
 | commit / push dotfiles | 在 Mac 上做（GitHub 登入在 Mac），tmux 裡用 `Prefix M` 開浮動視窗最快 |
 | 換新電腦 | 照 `README.md` 的「換新 Mac 時」10 步（別忘了 `mkdir -p ~/.claude-devcontainer/embedded-practice`） |

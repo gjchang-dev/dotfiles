@@ -19,7 +19,7 @@ vim、tmux、Ghostty、zsh / bash、git 的設定，加上 Mac 要裝的工具�
 | `fzf/` | fzf 的按鍵綁定（`Ctrl+t`、`Ctrl+r`、`Option+c`） | Mac、容器 |
 | `CHEATSHEET.md` | **快捷鍵速查，忘了先看這個** | 人 |
 
-容器要裝的工具不在這裡，在 `~/embedded-practice/.devcontainer/devcontainer.json`。
+容器要裝的工具不在這裡，在 `~/git/embedded-practice/.devcontainer/Dockerfile`（apt）和 `devcontainer.json`。
 
 ## 換新 Mac 時
 
@@ -37,20 +37,20 @@ bash ~/git/dotfiles/install.sh
 
 4. `open -a OrbStack`，用途選 **Docker**；`docker run --rm hello-world` 確認
 5. `gh auth login`；push 前確認 `git config user.email` 是 noreply 地址（公開 repo）
-6. VS Code：裝 **Dev Containers** 擴充套件 → `Cmd + Shift + P` → `Dev Containers: Install devcontainer CLI` → 回終端機 `rehash`，`devcontainer --version` 確認（`practice-rebuild` 要用）
+6. 確認：`which code devcontainer` 都有路徑（Brewfile 的 VS Code cask 會順便裝 `code`、`devcontainer` 是 brew formula；Dev Containers 擴充套件由 `install.sh` 裝，不用進 VS Code 點選單）
 7. ⚠️ `mkdir -p ~/.claude-devcontainer/embedded-practice`（devcontainer.json 會掛這個資料夾，沒有的話容器起不來）
 8. clone 練習環境和作品：
 
 ```sh
-git clone https://github.com/gjchang-dev/embedded-practice ~/embedded-practice
-git clone https://github.com/gjchang-dev/embedded-c-practice ~/embedded-practice/projects/c
-git clone https://github.com/gjchang-dev/embedded-cpp-practice ~/embedded-practice/projects/cpp
+git clone https://github.com/gjchang-dev/embedded-practice ~/git/embedded-practice
+git clone https://github.com/gjchang-dev/embedded-c-practice ~/git/embedded-practice/projects/c
+git clone https://github.com/gjchang-dev/embedded-cpp-practice ~/git/embedded-practice/projects/cpp
 ```
 
-9. `devcontainer up --workspace-folder ~/embedded-practice`（或 VS Code 打開資料夾 → Reopen in Container），再打 `practice`
+9. `devcontainer up --workspace-folder ~/git/embedded-practice`（或 VS Code 打開資料夾 → Reopen in Container），再打 `practice`
 10. 容器裡 `gh auth login` 一次，再 `gh auth setup-git`（gh 登入存在 Docker volume，新電腦是空的）
 
-容器的設定不用手動做：`~/git/dotfiles` 會掛進容器的 `/home/vscode/dotfiles`，建容器時自動跑 `install.sh`；容器的工具寫在 `embedded-practice/.devcontainer/Dockerfile`。
+容器的設定不用手動做：`~/git/dotfiles` 會掛進容器的 `~/git/dotfiles`（`/home/vscode/git/dotfiles`，兩邊路徑一樣），建容器時自動跑 `install.sh`；容器的工具寫在 `embedded-practice/.devcontainer/Dockerfile`。
 
 ## 改設定之後
 

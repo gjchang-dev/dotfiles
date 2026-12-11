@@ -54,6 +54,12 @@ if [ "$OS" = "Darwin" ]; then
     link "$DOTFILES/tmux.conf"      "$HOME/.tmux.conf"
     link "$DOTFILES/ghostty/config" "$HOME/.config/ghostty/config"
     append_once "$HOME/.zshrc" "source \"$DOTFILES/zshrc\""
+    # VS Code 的 Dev Containers 擴充套件（code 指令由 Brewfile 的 visual-studio-code cask 提供）
+    if command -v code >/dev/null 2>&1; then
+        code --install-extension ms-vscode-remote.remote-containers >/dev/null && echo "  VS Code 擴充套件：Dev Containers"
+    else
+        echo "  ⚠️ 找不到 code：先 brew bundle 裝好 VS Code 再重跑這支"
+    fi
 else
     echo "== 容器：inputrc、bash 載入 bashrc"
     link "$DOTFILES/inputrc" "$HOME/.inputrc"

@@ -37,7 +37,7 @@ tma() {
 # 每一步都先檢查狀態，什麼時候跑都安全
 practice() {
   local name=embedded-practice
-  local cmd="docker exec -it -u vscode -w /workspaces/$name $name bash"
+  local cmd="docker exec -it -u vscode -w /home/vscode/git/$name $name bash"
 
   # 1. OrbStack 沒在跑就打開，最多等 30 秒讓 docker 能回應
   if ! docker info >/dev/null 2>&1; then
@@ -50,7 +50,7 @@ practice() {
 
   # 2. 容器沒在跑就啟動；容器不存在就提醒用 VS Code 重建
   if [ "$(docker inspect -f '{{.State.Running}}' $name 2>/dev/null)" != "true" ]; then
-    docker start $name >/dev/null || { echo "找不到容器 $name，請用 VS Code 開 ~/$name 再 Reopen in Container"; return 1; }
+    docker start $name >/dev/null || { echo "找不到容器 $name，請用 VS Code 開 ~/git/$name 再 Reopen in Container，或跑 practice-rebuild"; return 1; }
   fi
 
   # 3. 沒有 practice 這個 tmux session 就建一個，第一個 window 直接進容器
@@ -69,6 +69,14 @@ practice() {
   fi
 }
 
+# pcode：從 Mac 打開一個「連著 embedded-practice 容器」的 VS Code 視窗（等於打開資料夾再 Reopen in Container）
+# 網址格式：vscode-remote://dev-container+<Mac 資料夾路徑轉成 hex>/<容器裡的資料夾>
+pcode() {
+  local dir="$HOME/git/embedded-practice"
+  local hex=$(printf %s "$dir" | xxd -p | tr -d '\n')
+  code --folder-uri "vscode-remote://dev-container+${hex}/home/vscode/git/embedded-practice"
+}
+
 # practice-rebuild：刪掉 embedded-practice 容器、照 devcontainer.json 重建，再接回 practice
 # 會砍掉容器裡手動裝的東西，所以要打完整容器名稱確認，防止誤按
 # 需要 devcontainer CLI（VS Code：Dev Containers: Install devcontainer CLI）
@@ -81,7 +89,7 @@ practice-rebuild() {
   read "ans?確定的話請輸入容器名稱 $name： "
   [ "$ans" = "$name" ] || { echo "輸入不符，取消"; return 1; }
 
-  devcontainer up --workspace-folder ~/$name --remove-existing-container || { echo "重建失敗，看上面的錯誤訊息"; return 1; }
+  devcontainer up --workspace-folder ~/git/$name --remove-existing-container || { echo "重建失敗，看上面的錯誤訊息"; return 1; }
   practice
 }
 
