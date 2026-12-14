@@ -42,6 +42,8 @@
 | `Prefix d` | detach，tmux 繼續在背景跑（tmux 內建） |
 | `Prefix m` | 滑鼠模式開 / 關（關掉時可用 Ghostty 自己的選取） |
 | `Prefix r` | 重新載入 `~/.tmux.conf` |
+| `Prefix Ctrl+s` / `Prefix Ctrl+r` | 存 / 載入 session（resurrect）；平常每 15 分鐘會自動存，開 tmux 時自動載入 |
+| `Prefix I`（大寫） | 安裝 tmux.conf 裡新加的外掛 |
 | `Ctrl+l` 再 `Prefix Ctrl+k` | 清畫面 + 清 scrollback（順序不能反） |
 
 **複製到 Mac 剪貼簿**
