@@ -3,13 +3,14 @@
 > 給人看：這份 dotfiles 設定好的快捷鍵與自訂指令速查。最常用的放最上面，細節往下找。
 > Mac 鍵盤的 F 鍵預設是媒體鍵，下面寫 `F2`、`F5` 的地方，在 Ghostty 裡要按 `Fn+F2`、`Fn+F5`。
 
-## 最常用的 12 個
+## 最常用的 13 個
 
 | 按鍵 / 指令 | 在哪裡 | 做什麼 |
 |---|---|---|
 | `practice` | Mac zsh | 開容器、接回 tmux 的 practice session |
 | `pcode` | Mac zsh | 打開一個連著容器的 VS Code 視窗；之後容器 pane 裡的 `code 檔名` 會開在這個視窗 |
 | `practice-rebuild` | Mac zsh | 照 devcontainer.json 重建容器再接回 practice（要打容器名稱確認） |
+| `frdm` | Mac zsh | 開 FRDM-IMX8MPLUS 的 Yocto 容器、接回 tmux 的 frdm session（長時間 bitbake 在這裡跑） |
 | `Ctrl+a` | tmux | Prefix（下面寫 `Prefix X` 就是先按 `Ctrl+a`、放開、再按 `X`） |
 | `Prefix \` / `Prefix -` | tmux | 左右 / 上下分割 |
 | `Option+←/→` | tmux | 切換 window |

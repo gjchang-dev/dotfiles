@@ -69,6 +69,42 @@ practice() {
   fi
 }
 
+# frdm：一鍵進入 FRDM-IMX8MPLUS 的 Yocto 建置容器（跟 practice 同一套流程，只是容器、session、起始目錄不同）
+# 開 OrbStack → 啟動容器 → 建 / 接回 tmux 的 frdm session，新 window / pane 自動 docker exec 進容器
+# 長時間 bitbake 在這裡跑：Ghostty、VS Code 關掉都不會中斷，再打 frdm 就接回來
+frdm() {
+  local name=frdm-imx8mplus session=frdm
+  local cmd="docker exec -it -u vscode -w /home/vscode/yocto $name bash"
+
+  # 1. OrbStack 沒在跑就打開，最多等 30 秒讓 docker 能回應
+  if ! docker info >/dev/null 2>&1; then
+    open -a OrbStack
+    for i in {1..30}; do
+      docker info >/dev/null 2>&1 && break
+      sleep 1
+    done
+  fi
+
+  # 2. 容器沒在跑就啟動；容器不存在就提醒用 VS Code 建
+  if [ "$(docker inspect -f '{{.State.Running}}' $name 2>/dev/null)" != "true" ]; then
+    docker start $name >/dev/null || { echo "找不到容器 $name，請用 VS Code 開 ~/git/embedded-practice → Reopen in Container → 選 frdm-imx8mplus"; return 1; }
+  fi
+
+  # 3. 沒有 frdm 這個 tmux session 就建一個，第一個 window 直接進容器
+  if ! tmux has-session -t $session 2>/dev/null; then
+    tmux new-session -d -s $session "$cmd"
+  fi
+  tmux set-option -t $session default-command "$cmd" >/dev/null
+
+  # 4. 接進 session；已經在 tmux 裡就用切換的
+  if [ -n "$TMUX" ]; then
+    [ "$(tmux display -p '#S')" = "$session" ] && { echo "已經在 $session 裡了：Prefix c 開新 window 進容器"; return; }
+    tmux switch-client -t $session
+  else
+    tmux attach -t $session
+  fi
+}
+
 # pcode：從 Mac 打開一個「連著 embedded-practice 容器」的 VS Code 視窗（等於打開資料夾再 Reopen in Container）
 # 網址格式：vscode-remote://dev-container+<Mac 資料夾路徑轉成 hex>/<容器裡的資料夾>
 pcode() {
